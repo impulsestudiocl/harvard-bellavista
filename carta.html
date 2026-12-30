@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta y pedidos | Harvard Bellavista</title>
+<meta property="og:title" content="Carta y pedidos | Harvard Bellavista">
+<meta property="og:image" content="https://impulsestudiocl.github.io/harvard-bellavista/assets/img/compartir.jpg">
+<meta name="description" content="Botellas, baldes, micheladas y promos de Harvard Bellavista. Pide y paga antes: te espera en la mesa o en la barra.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14042e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tienda.css">
+<script type="module" src="pagina-carta.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="barra-logo" href="./"><img src="assets/img/logo.webp" width="668" height="136" alt="Harvard Bellavista, ir al inicio"></a>
+  <nav id="menu" aria-label="Páginas" popover>
+    <a href="./">Inicio</a>
+    <a href="carta.html" aria-current="page">Carta</a>
+    <a href="reservas.html">Reservas</a>
+    <a href="./#llegar">Cómo llegar</a>
+    <button type="button" popovertarget="menu" popovertargetaction="hide">Cerrar</button>
+  </nav>
+  <a class="boton" href="reservas.html">Reservar mesa</a>
+  <button class="barra-pedido" type="button" id="ver-pedido">Pedido</button>
+  <button class="barra-menu" type="button" popovertarget="menu">Menú</button>
+</header>
+
+<main id="contenido">
+
+<section class="tienda">
+  <div class="tienda-titulo">
+    <h1 class="grita">Que te espere servido</h1>
+    <p id="para-quien">Te lo llevan a la mesa que reserves, o lo retiras en la barra con tu código.</p>
+  </div>
+  <div class="filtros">
+    <div class="pestanas" id="tipos" role="group" aria-label="Filtrar por tipo"></div>
+    <label class="buscar"><span class="oculto">Buscar en la carta</span><input type="search" id="buscar" placeholder="Buscar: ron, mango"></label>
+  </div>
+  <p class="oculto" id="cuantos" role="status"></p>
+  <ul class="vitrina" id="vitrina" data-pinta></ul>
+  <p class="nada" id="nada" hidden>Eso no está. Prueba con otra palabra o mira la carta completa más abajo.</p>
+</section>
+
+<section class="carta" id="carta">
+  <div class="carta-titulo">
+    <h2 class="grita">La carta completa</h2>
+    <div class="pestanas" role="tablist" aria-label="Secciones de la carta">
+      <button role="tab" type="button" id="t-cervezas" aria-controls="panel-cervezas" aria-selected="true">Cervezas</button>
+      <button role="tab" type="button" id="t-tragos" aria-controls="panel-tragos" aria-selected="false" tabindex="-1">Tragos</button>
+      <button role="tab" type="button" id="t-destilados" aria-controls="panel-destilados" aria-selected="false" tabindex="-1">Destilados</button>
+    </div>
+  </div>
+  <p class="carta-nota">Se pide en el local. Lo que tiene un <b>+</b> también lo puedes dejar pagado.</p>
+  <div class="panel tablas" id="panel-cervezas" role="tabpanel" aria-labelledby="t-cervezas"></div>
+  <div class="panel tablas" id="panel-tragos" role="tabpanel" aria-labelledby="t-tragos" hidden></div>
+  <div class="panel tablas" id="panel-destilados" role="tabpanel" aria-labelledby="t-destilados" hidden></div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <img src="assets/img/logo.webp" width="668" height="136" loading="lazy" alt="">
+  <nav aria-label="Redes y contacto">
+    <a href="https://www.instagram.com/harvardbellavista/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@harvardbellavista" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://wa.me/56932418702" target="_blank" rel="noopener">WhatsApp +56 9 3241 8702</a>
+    <a href="mi-reserva.html">Buscar mi reserva</a>
+  </nav>
+  <p>Las fotos de botellas, baldes y promos son ilustraciones. Solo mayores de 18, carnet en mano. Disfruta con responsabilidad y vuelve en micro, metro o con alguien que no tomó.</p>
+</footer>
+</body>
+</html>

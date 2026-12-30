@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi reserva | Harvard Bellavista</title>
+<meta property="og:title" content="Mi reserva | Harvard Bellavista">
+<meta property="og:image" content="https://impulsestudiocl.github.io/harvard-bellavista/assets/img/compartir.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14042e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tienda.css">
+<script type="module" src="pagina-mi-reserva.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="barra-logo" href="./"><img src="assets/img/logo.webp" width="668" height="136" alt="Harvard Bellavista, ir al inicio"></a>
+  <nav id="menu" aria-label="Páginas" popover>
+    <a href="./">Inicio</a>
+    <a href="carta.html">Carta</a>
+    <a href="reservas.html">Reservas</a>
+    <a href="./#llegar">Cómo llegar</a>
+    <button type="button" popovertarget="menu" popovertargetaction="hide">Cerrar</button>
+  </nav>
+  <button class="barra-pedido" type="button" id="ver-pedido">Pedido</button>
+  <button class="barra-menu" type="button" popovertarget="menu">Menú</button>
+</header>
+
+<main id="contenido">
+<div class="pago" id="pagina" data-dia="vie">
+  <form class="formulario buscador" id="buscador" hidden>
+    <h1 class="grita ancho">¿Dónde está mi reserva?</h1>
+    <label class="ancho">Código de tu correo<input name="codigo" type="text" required placeholder="HB-7K3M9Q" autocapitalize="characters" spellcheck="false"></label>
+    <p class="ojo" id="error" role="alert" hidden>No está en este navegador. Revisa el código, o abre la página donde hiciste la reserva.</p>
+    <button class="boton" type="submit">Buscar</button>
+  </form>
+  <div id="detalle"></div>
+</div>
+</main>
+
+<footer class="pie">
+  <img src="assets/img/logo.webp" width="668" height="136" loading="lazy" alt="">
+  <nav aria-label="Redes y contacto">
+    <a href="https://www.instagram.com/harvardbellavista/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://wa.me/56932418702" target="_blank" rel="noopener">WhatsApp +56 9 3241 8702</a>
+    <a href="mi-reserva.html">Buscar otra reserva</a>
+  </nav>
+  <p>Solo mayores de 18, carnet en mano. Disfruta con responsabilidad y vuelve en micro, metro o con alguien que no tomó.</p>
+</footer>
+</body>
+</html>

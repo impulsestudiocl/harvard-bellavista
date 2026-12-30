@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel | Harvard Bellavista</title>
+<meta property="og:title" content="Panel | Harvard Bellavista">
+<meta property="og:image" content="https://impulsestudiocl.github.io/harvard-bellavista/assets/img/compartir.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14042e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tienda.css">
+<link rel="stylesheet" href="panel.css">
+<script type="module" src="panel.js"></script>
+</head>
+<body class="panel-local">
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="barra">
+  <a class="barra-logo" href="./"><img src="assets/img/logo.webp" width="668" height="136" alt="Harvard Bellavista, ir a la página"></a>
+  <nav id="pestanas" aria-label="Secciones del panel">
+    <a href="#noche">Noche</a>
+    <a href="#pedidos">Pedidos</a>
+    <a href="#productos">Productos</a>
+    <a href="#correos">Correos</a>
+    <a href="#visitas">Visitas</a>
+    <a href="#guia">Guía</a>
+  </nav>
+</header>
+<p class="sin-clave">Panel de prueba, sin clave. En la versión real se entra con usuario y contraseña, y lo que cambies lo ven todos los clientes. Aquí queda solo en este navegador.</p>
+
+<main id="contenido">
+
+<section id="ver-noche" hidden>
+  <div class="noche-barra" id="noche-barra" data-dia="vie">
+    <button type="button" id="noche-antes" aria-label="Noche anterior">←</button>
+    <label><span class="oculto">Elegir fecha</span><h1 class="grita" id="noche-titulo">Noche</h1><input type="date" id="noche-fecha"></label>
+    <button type="button" id="noche-despues" aria-label="Noche siguiente">→</button>
+    <button type="button" class="texto" id="noche-hoy">Volver a hoy</button>
+  </div>
+  <div class="linea">
+    <p id="noche-resumen"></p>
+    <button type="button" class="boton" id="anotar">Anotar reserva</button>
+    <button type="button" class="boton boton-morado" id="cerrar-noche">Cerrar reservas de esta noche</button>
+  </div>
+  <p class="aviso-noche" id="noche-aviso" role="status"></p>
+  <div class="noche-cols">
+    <div>
+      <div class="linea"><h2>En la puerta</h2><label class="buscar"><span class="oculto">Buscar reserva</span><input type="search" id="buscar-reserva" placeholder="Código, nombre o celular"></label></div>
+      <ul class="filas" id="lista"></ul>
+    </div>
+    <div>
+      <div class="linea"><h2>Mesas por hora</h2></div>
+      <div class="mesas-hora" id="mesas" tabindex="0" role="region" aria-label="Ocupación de cada mesa por hora"></div>
+    </div>
+  </div>
+</section>
+
+<section id="ver-pedidos" hidden>
+  <div class="linea"><h1 class="grita">Pedidos</h1>
+    <label class="elige">Ver <select id="ver-estado"><option value="">Todos</option><option>Pagado</option><option>Entregado</option><option>Por devolver</option><option>Devuelto</option></select></label></div>
+  <p id="pedidos-resumen"></p>
+  <ul class="filas" id="pedidos"></ul>
+</section>
+
+<section id="ver-productos" hidden>
+  <div class="linea"><h1 class="grita">Productos</h1><button type="button" class="boton" id="sumar-producto">Agregar producto</button><button type="button" class="boton boton-morado" id="original">Volver a la carta original</button></div>
+  <p id="productos-resumen"></p>
+  <div class="linea izquierda"><label class="buscar"><span class="oculto">Buscar producto</span><input type="search" id="buscar-producto" placeholder="Buscar producto"></label>
+    <label class="elige">Tipo <select id="tipo"><option value="">Todos</option></select></label></div>
+  <ul class="productos" id="productos"></ul>
+</section>
+
+<section id="ver-correos" hidden>
+  <h1 class="grita">Correos</h1>
+  <p>Los que la página mandaría sola a tus clientes y al local. En la demostración no salen de este navegador.</p>
+  <div class="correos"><ul id="correos"></ul><iframe id="correo" title="Correo elegido" sandbox="allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+</section>
+
+<section id="ver-visitas" hidden>
+  <h1 class="grita">Visitas</h1>
+  <p>Cuenta lo que se ha hecho en este navegador. Para medir a los clientes reales, pega el identificador de Google Analytics.</p>
+  <ul class="embudo" id="embudo"></ul>
+  <form class="formulario" id="form-ajustes">
+    <h2>Conexiones</h2>
+    <label>Identificador de Google Analytics<input name="analytics" type="text" placeholder="G-XXXXXXXXXX" pattern="\s*[Gg]-[A-Za-z0-9]{4,}\s*" title="Empieza con G-" spellcheck="false"></label>
+    <label>Correo donde llegan los avisos<input name="correo" type="email" placeholder="reservas@tulocal.cl"></label>
+    <button class="boton" type="submit">Guardar</button>
+  </form>
+  <button type="button" class="boton boton-morado" id="de-cero">Borrar todo y empezar la demostración de cero</button>
+</section>
+
+<section id="ver-guia" class="guia" hidden>
+  <h1 class="grita">Cómo se usa</h1>
+  <details open><summary>Llega un grupo a la puerta</summary><p>En <a href="#noche">Noche</a>, escribe su código o su nombre en «En la puerta». Revisa que sean los que dijeron y toca «Llegó». Si dejaron algo pagado, sale escrito bajo su nombre.</p></details>
+  <details><summary>Alguien reserva por WhatsApp o teléfono</summary><p>En <a href="#noche">Noche</a>, busca la fecha y toca «Anotar reserva». La página propone la mejor mesa libre. Desde ese momento nadie más puede tomarla por internet.</p></details>
+  <details><summary>No aparecieron</summary><p>Pasados 20 minutos de su hora, toca «No llegó». La mesa queda libre al tiro para otra persona. Si llegan después, toca «Deshacer».</p></details>
+  <details><summary>Esa noche hay evento privado</summary><p>En <a href="#noche">Noche</a>, elige la fecha y toca «Cerrar reservas de esta noche». Las reservas que ya estaban no se borran: avísales tú.</p></details>
+  <details><summary>Cambió un precio o se acabó algo</summary><p>En <a href="#productos">Productos</a>, escribe el precio nuevo y sal de la casilla: se guarda solo. Si se acabó, cambia «Disponible» por «Agotado». Con «Oculto» desaparece de la carta.</p></details>
+  <details><summary>Entregar lo que dejaron pagado</summary><p>En <a href="#pedidos">Pedidos</a>, busca el nombre, entrega y toca «Marcar entregado», para que no se entregue dos veces.</p></details>
+  <details><summary>Alguien anuló y había pagado</summary><p>Su pedido queda en «Por devolver». Haz la devolución en el portal de Transbank y después toca «Marcar devuelto».</p></details>
+</section>
+
+</main>
+
+<dialog class="ventana" id="nueva" aria-labelledby="nueva-titulo">
+  <form class="formulario" id="form-nueva">
+    <h2 id="nueva-titulo">Anotar reserva, <span id="nueva-noche"></span></h2>
+    <label>¿Cuántos son?<input name="gente" type="number" min="1" max="30" value="4" required inputmode="numeric"></label>
+    <label>Zona<select name="zona"></select></label>
+    <label>Hora<select name="llegada" required></select></label>
+    <label>Mesa<select name="mesa"></select></label>
+    <label>Nombre<input name="nombre" type="text" required maxlength="60"></label>
+    <label>Celular<input name="fono" type="tel" required placeholder="9 1234 5678"></label>
+    <label>Celebran<select name="motivo"></select></label>
+    <label>Nota<input name="nota" type="text" maxlength="200"></label>
+    <p class="ojo" id="nueva-error" role="alert" hidden></p>
+    <div class="linea ancho"><button class="boton" type="submit">Anotar</button><button class="boton boton-morado" type="button" data-cerrar>Volver</button></div>
+  </form>
+</dialog>
+
+<dialog class="ventana" id="nuevo-producto" aria-labelledby="producto-titulo">
+  <form class="formulario" id="form-producto">
+    <h2 id="producto-titulo">Agregar producto</h2>
+    <label class="ancho">Nombre<input name="nombre" type="text" required maxlength="40" pattern=".*\S.*"></label>
+    <label>Tipo<select name="tipo"></select></label>
+    <label>Precio<input name="precio" type="text" inputmode="numeric" required placeholder="12.000"></label>
+    <label class="ancho">Detalle corto<input name="detalle" type="text" maxlength="60" placeholder="Para compartir entre dos"></label>
+    <label class="ancho">Foto<input name="foto" type="file" accept="image/*" required></label>
+    <p class="ojo" id="producto-error" role="alert" hidden></p>
+    <div class="linea ancho"><button class="boton" type="submit">Poner a la venta</button><button class="boton boton-morado" type="button" data-cerrar>Volver</button></div>
+  </form>
+</dialog>
+</body>
+</html>

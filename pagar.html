@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Confirmar y pagar | Harvard Bellavista</title>
+<meta property="og:title" content="Confirmar y pagar | Harvard Bellavista">
+<meta property="og:image" content="https://impulsestudiocl.github.io/harvard-bellavista/assets/img/compartir.jpg">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14042e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tienda.css">
+<script type="module" src="pagina-pagar.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="barra-logo" href="./"><img src="assets/img/logo.webp" width="668" height="136" alt="Harvard Bellavista, ir al inicio"></a>
+  <nav id="menu" aria-label="Páginas" popover>
+    <a href="./">Inicio</a>
+    <a href="carta.html">Carta</a>
+    <a href="reservas.html">Reservas</a>
+    <a href="./#llegar">Cómo llegar</a>
+    <button type="button" popovertarget="menu" popovertargetaction="hide">Cerrar</button>
+  </nav>
+  <button class="barra-menu" type="button" popovertarget="menu">Menú</button>
+</header>
+
+<main id="contenido">
+<div class="pago" id="pagina" data-dia="vie">
+  <div id="con-pedido" hidden>
+    <h1 class="grita">Casi adentro</h1>
+    <div class="pago-cols">
+      <form class="formulario" id="datos">
+        <h2>¿A nombre de quién?</h2>
+        <label class="ancho">Nombre y apellido<input name="nombre" type="text" required maxlength="60" autocomplete="name" pattern=".*\S.*"></label>
+        <label>Celular<input name="fono" type="tel" required autocomplete="tel" placeholder="9 1234 5678" pattern="\s*(\+?56)?[\s\-]*9([\s\-]*\d){8}\s*" title="Celular chileno: 9 y ocho números más"></label>
+        <label>Correo<input name="correo" type="email" required maxlength="90" autocomplete="email" placeholder="nombre@correo.cl"></label>
+        <label class="ancho" data-solo="mesa">¿Qué celebran?<select name="motivo"></select></label>
+        <label class="ancho" data-solo="mesa">¿Algo que debamos saber? <small>Traen torta, llega alguien en silla de ruedas, es sorpresa</small><textarea name="nota" maxlength="200"></textarea></label>
+        <label class="ancho" data-solo="barra">¿Para qué noche?<select name="noche"></select></label>
+        <label class="ancho mayor"><input type="checkbox" name="mayor" required><span>Tengo 18 o más, y todo mi grupo también. Mostraremos el carnet en la puerta.</span></label>
+        <p class="ojo" id="error" role="alert" hidden></p>
+        <button class="boton" id="boton" type="submit">Confirmar reserva</button>
+        <small class="ancho">En esta demostración tus datos quedan guardados solo en este navegador.</small>
+      </form>
+      <aside class="boleta" id="boleta" aria-label="Tu pedido" data-pinta></aside>
+    </div>
+  </div>
+
+  <div id="sin-pedido" hidden>
+    <h1 class="grita">No hay nada que pagar</h1>
+    <p class="acciones"><a class="boton" href="reservas.html">Reservar mesa</a><a class="boton boton-tinta" href="carta.html">Ver la carta</a></p>
+  </div>
+</div>
+</main>
+
+<dialog class="webpay" id="webpay" aria-labelledby="webpay-titulo">
+  <header><b id="webpay-titulo">Webpay</b><span>Simulación, no cobra</span></header>
+  <form id="medios" data-paso="elige">
+    <dl><dt>Comercio</dt><dd>Harvard Bellavista</dd><dt>Monto</dt><dd class="monto"></dd></dl>
+    <div class="medios" role="radiogroup" aria-label="Medio de pago">
+      <label><input type="radio" name="medio" value="Crédito" checked><span>Crédito</span></label>
+      <label><input type="radio" name="medio" value="Débito"><span>Débito</span></label>
+      <label><input type="radio" name="medio" value="Prepago"><span>Prepago</span></label>
+    </div>
+    <label class="cuotas">Cuotas<select name="cuotas"><option value="1">Sin cuotas</option><option>2</option><option>3</option><option>6</option><option>12</option></select></label>
+    <p>Aquí Webpay pediría la tarjeta. En la demostración no hace falta.</p>
+    <button type="submit" id="webpay-boton">Pagar</button>
+    <button type="submit" class="suave" data-rechaza>Probar un pago rechazado</button>
+    <button type="button" class="suave" data-salir>Anular y volver</button>
+  </form>
+  <div class="paso" data-paso="espera" hidden role="status"><i class="gira" aria-hidden="true"></i><p>Autorizando <b class="monto"></b></p></div>
+  <div class="paso" data-paso="no" hidden role="alert"><h2>Pago rechazado</h2><p>No se hizo ningún cobro. Prueba con otra tarjeta.</p><button type="button" data-otra>Intentar de nuevo</button><button type="button" class="suave" data-salir>Volver a mi pedido</button></div>
+</dialog>
+
+<footer class="pie">
+  <img src="assets/img/logo.webp" width="668" height="136" loading="lazy" alt="">
+  <nav aria-label="Redes y contacto">
+    <a href="https://wa.me/56932418702" target="_blank" rel="noopener">WhatsApp +56 9 3241 8702</a>
+    <a href="mi-reserva.html">Buscar mi reserva</a>
+  </nav>
+  <p>Solo mayores de 18, carnet en mano. Disfruta con responsabilidad y vuelve en micro, metro o con alguien que no tomó.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservar mesa | Harvard Bellavista</title>
+<meta property="og:title" content="Reservar mesa | Harvard Bellavista">
+<meta property="og:image" content="https://impulsestudiocl.github.io/harvard-bellavista/assets/img/compartir.jpg">
+<meta name="description" content="Elige tu mesa en el patio, la terraza o la disco de Harvard Bellavista. Reserva para 1 a 30 personas, Pío Nono 148.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14042e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tienda.css">
+<script type="module" src="pagina-reservas.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="barra-logo" href="./"><img src="assets/img/logo.webp" width="668" height="136" alt="Harvard Bellavista, ir al inicio"></a>
+  <nav id="menu" aria-label="Páginas" popover>
+    <a href="./">Inicio</a>
+    <a href="carta.html">Carta</a>
+    <a href="reservas.html" aria-current="page">Reservas</a>
+    <a href="./#llegar">Cómo llegar</a>
+    <button type="button" popovertarget="menu" popovertargetaction="hide">Cerrar</button>
+  </nav>
+  <button class="barra-pedido" type="button" id="ver-pedido">Pedido</button>
+  <button class="barra-menu" type="button" popovertarget="menu">Menú</button>
+</header>
+
+<main id="contenido">
+<form class="reserva trama" id="reserva" autocomplete="off">
+  <div class="reserva-fondo" id="pagina" data-dia="vie">
+    <h1 class="grita">Elige tu mesa</h1>
+
+    <div class="ficha">
+      <fieldset class="gente">
+        <legend>¿Cuántos son?</legend>
+        <button type="button" data-gente="-1" aria-label="Una persona menos">−</button>
+        <input type="number" name="gente" min="1" max="30" value="4" inputmode="numeric" aria-label="Personas">
+        <button type="button" data-gente="1" aria-label="Una persona más">+</button>
+        <p class="dicho" id="dicho" aria-live="polite">Mesa lista. Yo llego primero.</p>
+      </fieldset>
+      <fieldset class="calendario">
+        <legend>¿Qué noche?</legend>
+        <div class="cal-dias" aria-hidden="true"><b>lun</b><b>mar</b><b>mié</b><b>jue</b><b>vie</b><b>sáb</b><b>dom</b></div>
+        <div class="cal-noches" id="calendario"></div>
+      </fieldset>
+      <p class="muchos">¿Son más de 30? <a id="muchos" target="_blank" rel="noopener">Lo armamos por WhatsApp</a></p>
+    </div>
+
+    <div class="salon" id="salon">
+      <fieldset class="zonas">
+        <legend class="oculto">¿En qué parte del local?</legend>
+        <div id="zonas"></div>
+      </fieldset>
+      <fieldset class="maqueta" id="maqueta">
+        <legend class="oculto">Elige una mesa libre</legend>
+        <img class="vacia" src="assets/img/mapa-patio-noche-vacia-820.webp" srcset="assets/img/mapa-patio-noche-vacia-820.webp 820w, assets/img/mapa-patio-noche-vacia-1500.webp 1500w" sizes="(max-width: 1000px) 100vw, 60vw" width="1500" height="1350" alt="Maqueta de la zona elegida, con sus mesas">
+        <img class="llena" src="assets/img/mapa-patio-noche-llena-820.webp" srcset="assets/img/mapa-patio-noche-llena-820.webp 820w, assets/img/mapa-patio-noche-llena-1500.webp 1500w" sizes="(max-width: 1000px) 100vw, 60vw" width="1500" height="1350" alt="">
+        <svg viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+          <defs><clipPath id="recorte" clipPathUnits="objectBoundingBox"></clipPath></defs>
+          <g id="contorno"></g>
+        </svg>
+        <div id="mesas"></div>
+        <img class="diablo-mesa" id="diablo-mesa" src="assets/img/diablito.webp" width="900" height="760" alt="" hidden>
+      </fieldset>
+      <div class="bajo-maqueta">
+        <p class="pregunta"><b>¿A qué hora llegan?</b> Mientras más alta la barra, más lleno está.</p>
+        <p class="leyenda"><span><i></i>Libre: toca el número</span><span><i class="l-mia"></i>Tu mesa</span></p>
+      </div>
+      <div class="bloqueo" id="bloqueo" role="status"></div>
+      <fieldset class="llegadas">
+        <legend class="oculto">¿A qué hora llegan?</legend>
+        <div id="llegadas"></div>
+      </fieldset>
+      <p class="aclara"><span id="zona-detalle"></span>. La maqueta es referencial: el local confirma la ubicación exacta.</p>
+    </div>
+
+    <div class="resumen" id="resumen">
+      <p aria-live="polite"><b class="grita" id="resumen-cuando"></b><span id="resumen-que"></span></p>
+      <button class="boton boton-claro" id="sumar" type="submit">Agregar tragos</button>
+      <button class="boton" id="seguir" type="submit">Reservar</button>
+    </div>
+  </div>
+</form>
+</main>
+
+<footer class="pie">
+  <img src="assets/img/logo.webp" width="668" height="136" loading="lazy" alt="">
+  <nav aria-label="Redes y contacto">
+    <a href="https://www.instagram.com/harvardbellavista/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@harvardbellavista" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://wa.me/56932418702" target="_blank" rel="noopener">WhatsApp +56 9 3241 8702</a>
+    <a href="mi-reserva.html">Buscar mi reserva</a>
+  </nav>
+  <p>Solo mayores de 18, carnet en mano. Disfruta con responsabilidad y vuelve en micro, metro o con alguien que no tomó.</p>
+</footer>
+</body>
+</html>

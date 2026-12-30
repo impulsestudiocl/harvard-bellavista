@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harvard Bellavista | Terraza y disco en Pío Nono 148</title>
+<meta name="description" content="Terraza abierta todos los días y disco viernes, sábado y domingo en Pío Nono 148, barrio Bellavista. Happy hour de 15:30 a 19:00, shows en vivo y cumpleaños.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3b0a8f">
+<meta property="og:title" content="Harvard Bellavista">
+<meta property="og:description" content="Los más prendidos de Bellavista. Terraza todos los días, disco de viernes a domingo.">
+<meta property="og:image" content="https://impulsestudiocl.github.io/harvard-bellavista/assets/img/compartir.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="tienda.css">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="barra">
+  <a class="barra-logo" href="#hoy"><img src="assets/img/logo.webp" width="668" height="136" alt="Harvard Bellavista, disco y terraza"></a>
+  <nav id="menu" aria-label="Páginas y secciones" popover>
+    <a href="carta.html">Carta</a>
+    <a href="reservas.html">Reservas</a>
+    <a href="#elenco">Elenco</a>
+    <a href="#local">El local</a>
+    <a href="#llegar">Cómo llegar</a>
+    <button type="button" popovertarget="menu" popovertargetaction="hide">Cerrar</button>
+  </nav>
+  <a class="boton" href="reservas.html">Reservar mesa</a>
+  <button class="barra-pedido" type="button" id="ver-pedido">Pedido</button>
+  <button class="barra-menu" type="button" popovertarget="menu">Menú</button>
+</header>
+
+<main id="contenido">
+
+<section class="hoy trama" id="hoy" data-dia="vie">
+  <h1 class="grita"><span>Los más prendidos</span> <span>de Bellavista</span></h1>
+
+  <div class="escena">
+    <button class="diablo" id="diablo" type="button" aria-label="Molestar al diablito para que diga otra cosa">
+      <canvas aria-hidden="true"></canvas>
+      <img src="assets/img/diablito.webp" width="900" height="760" alt="">
+    </button>
+    <p class="globo" id="globo" aria-live="polite">Avisa en la casa que no llegas.</p>
+  </div>
+
+  <div class="hoy-ficha">
+    <h2 class="grita" id="dia-nombre">Todos los días</h2>
+    <p id="dia-estado">Terraza desde las 12:30</p>
+    <p id="dia-donde">Disco viernes, sábado y domingo</p>
+    <a class="boton boton-tinta" id="dia-reserva" href="reservas.html">Reservar mesa</a>
+    <a class="entrada-gratis" id="dia-entrada" href="https://www.passline.com/linkpass/harvardbellavista" target="_blank" rel="noopener" hidden>Descargar entrada gratis</a>
+  </div>
+
+  <ul class="promos" id="promos" aria-label="Promociones del día"></ul>
+
+  <fieldset class="dias">
+    <legend class="oculto">Elige un día para ver qué hay</legend>
+    <div id="dias"></div>
+  </fieldset>
+</section>
+
+<section class="anonuevo" id="anonuevo">
+  <img class="anonuevo-afiche" src="assets/img/anomas.webp" width="720" height="1280" loading="lazy" alt="Afiche de la fiesta Un Año Más, 31 de diciembre de 2026: pista central y dos terrazas bailables">
+  <div class="anonuevo-texto">
+    <h2 class="grita">El último carrete del 2026 y el primero del 2027</h2>
+    <p>Un Año Más es la fiesta larga del 31 de diciembre: disco Harvard en la pista central y dos terrazas bailables, cada una con su ritmo.</p>
+    <ul class="cuenta" id="cuenta" aria-label="Falta para las 12"></ul>
+    <a class="boton" href="https://www.passline.com/linkpass/harvardbellavista" target="_blank" rel="noopener">Ver entradas en Passline</a>
+  </div>
+</section>
+
+<section class="tragos trama rasgado" id="tragos">
+  <div class="tragos-titulo">
+    <h2 class="grita">Tragos a mitad de precio</h2>
+    <p>Todos los días, de 15:30 a 19:00. Todos estos a <b>$3.000</b>.</p>
+  </div>
+  <ul class="laminas" tabindex="0" aria-label="Tragos en happy hour">
+    <li><img src="assets/img/t-ramazzotti.webp" width="900" height="1125" loading="lazy" alt="Ramazzotti o Aperol, $3.000 de 15:30 a 19:00"></li>
+    <li><img src="assets/img/t-mojito.webp" width="900" height="1125" loading="lazy" alt="Mojito tradicional o sabores, $3.000 de 15:30 a 19:00"></li>
+    <li><img src="assets/img/t-laguna.webp" width="900" height="1125" loading="lazy" alt="Laguna Azul o Margarita Blue, $3.000 de 15:30 a 19:00"></li>
+    <li><img src="assets/img/t-pina.webp" width="900" height="1125" loading="lazy" alt="Piña o mango colado, $3.000 de 15:30 a 19:00"></li>
+    <li><img src="assets/img/t-caipirinha.webp" width="900" height="1125" loading="lazy" alt="Caipirinha o caipiroska, $3.000 de 15:30 a 19:00"></li>
+  </ul>
+</section>
+
+<section class="elenco rasgado" id="elenco">
+  <h2 class="grita">Nunca sabes quién te va a tocar al lado</h2>
+  <div class="muro">
+    <div>
+      <article class="afiche a-matias">
+        <img src="assets/img/matias.webp" width="1080" height="1296" loading="lazy" alt="Matías Mattel, con chaqueta de vinilo negra, apunta a la cámara muerto de la risa">
+        <div>
+          <h3 class="grita">Matías Mattel</h3>
+          <p>Creador de risas, directo y frontal. El 12 de diciembre trajo a su Team Mattel, hizo stand-up y puso un viaje al Caribe en juego.</p>
+          <a href="https://www.instagram.com/matias_mattel/" target="_blank" rel="noopener">@matias_mattel</a>
+        </div>
+      </article>
+      <article class="afiche a-nodal">
+        <img src="assets/img/nodal.webp" width="800" height="1067" loading="lazy" alt="El doble oficial de Christian Nodal cantando con sombrero negro">
+        <div>
+          <h3 class="grita">El doble de Nodal</h3>
+          <p>No es él. A las dos de la mañana y con el corazón roto, da lo mismo.</p>
+          <a href="https://www.instagram.com/dobleoficialchristiannodal/" target="_blank" rel="noopener">@dobleoficialchristiannodal</a>
+        </div>
+      </article>
+    </div>
+    <div>
+      <article class="afiche a-chilota">
+        <img src="assets/img/chilota.webp" width="1000" height="1280" loading="lazy" alt="La Chilota, de pelo rojo, animando con el micrófono en la mano">
+        <div>
+          <h3 class="grita">La Chilota</h3>
+          <p>Pelirroja con micrófono: no hay quien la baje. Llegó con el Team Mattel junto a <a href="https://www.instagram.com/erikaheviaoficial/" target="_blank" rel="noopener">Erika Hevia</a>.</p>
+          <a href="https://www.instagram.com/lachilotaoficial1/" target="_blank" rel="noopener">@lachilotaoficial1</a>
+        </div>
+      </article>
+      <article class="afiche a-espacio">
+        <img src="assets/img/espaciales.webp" width="1000" height="1333" loading="lazy" alt="Una gata con máscara de espejos y un marciano plateado posando frente al letrero de Harvard">
+        <div>
+          <h3 class="grita">La gata y el marciano</h3>
+          <p>Bajaron a la Tierra por el happy hour. Todavía no encuentran la nave.</p>
+        </div>
+      </article>
+      <article class="afiche a-bola">
+        <img src="assets/img/boladisco.webp" width="720" height="1075" loading="lazy" alt="Bailarina con cabeza de bola disco sobre el público">
+        <div>
+          <h3 class="grita">Cabeza de bola</h3>
+          <p>Nadie le ha visto la cara. Todos le han pedido una foto.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+  <div class="cartel">
+    <h3>También han pasado por la pista</h3>
+    <p class="grita">Pabla Diabla, Chris Saravia, MatiG, DJ Viichoo, Rusty Rich, Yaluna, Vianka Antonella, Cyberkaat, Shonay Frías, Elian Contreras</p>
+  </div>
+</section>
+
+<section class="local" id="local">
+  <h2 class="oculto">El local, hora por hora</h2>
+  <figure data-hora="13" class="va"><img src="assets/img/local-13.webp" width="1311" height="1235" loading="lazy" alt="Terraza techada de Harvard de día, con sillas rojas y mesas ocupadas">
+    <figcaption><b class="grita">Una y nos vamos</b><span>La terraza recién abierta, con sombra y mesas largas.</span></figcaption></figure>
+  <figure data-hora="17"><img src="assets/img/local-17.webp" width="1800" height="1194" loading="lazy" alt="Patio de Harvard con quitasoles azules, muros morados y escalera al segundo piso">
+    <figcaption><b class="grita">Ya, la última</b><span>Quitasoles, muro morado y happy hour andando.</span></figcaption></figure>
+  <figure data-hora="22"><img src="assets/img/local-22.webp" width="1800" height="1350" loading="lazy" alt="Terraza de Harvard de noche, con neones morados y amigas conversando en una mesa">
+    <figcaption><b class="grita">¿Y si entramos un rato?</b><span>Se prenden los neones y nadie ha pedido la cuenta.</span></figcaption></figure>
+  <figure data-hora="00"><img src="assets/img/local-00.webp" width="1800" height="1350" loading="lazy" alt="Entrada de la disco con el letrero luminoso de Harvard y el segundo piso lleno">
+    <figcaption><b class="grita">Ya estamos adentro</b><span>El letrero, la escalera y la pista central.</span></figcaption></figure>
+  <figure data-hora="03"><img src="assets/img/publico.webp" width="1080" height="1440" loading="lazy" alt="Artista grabando con el celular al público que llena la disco">
+    <figcaption><b class="grita">¿Quién dijo que nos íbamos?</b><span>Viernes y sábado se baila hasta las 04:45.</span></figcaption></figure>
+  <fieldset class="horas" id="horas">
+    <legend class="oculto">Elige una hora de la noche</legend>
+    <label><input type="radio" name="hora" value="13" checked><span>13:00</span></label>
+    <label><input type="radio" name="hora" value="17"><span>17:00</span></label>
+    <label><input type="radio" name="hora" value="22"><span>22:00</span></label>
+    <label><input type="radio" name="hora" value="00"><span>00:00</span></label>
+    <label><input type="radio" name="hora" value="03"><span>03:00</span></label>
+  </fieldset>
+</section>
+
+<section class="mesas-antes trama" id="mesas" data-dia="sab">
+  <div>
+    <h2 class="grita">Elige mesa antes que otro</h2>
+    <p>Mira cómo va a estar el patio, la terraza o la disco a la hora que llegas, y quédate con la mesa que quieras.</p>
+    <a class="boton" href="reservas.html">Ver mesas libres</a>
+  </div>
+  <img src="assets/img/mapa-patio-noche-llena-820.webp" srcset="assets/img/mapa-patio-noche-llena-820.webp 820w, assets/img/mapa-patio-noche-llena-1500.webp 1500w" sizes="(max-width: 820px) 100vw, 58vw" width="1500" height="1350" loading="lazy" alt="Maqueta del patio de Harvard de noche, con quitasoles azules, la escalera, la barra y gente en las mesas">
+</section>
+
+<section class="tienda" id="carta">
+  <div class="tienda-titulo">
+    <h2 class="grita">Que te espere servido</h2>
+    <p>Reserva tu mesa y deja pagada la botella, el balde o las micheladas. Cuando llegues, ya están ahí.</p>
+  </div>
+  <ul class="vitrina" id="destacados" data-pinta></ul>
+  <a class="boton" href="carta.html">Ver la carta completa</a>
+</section>
+
+<section class="cumple trama rasgado" id="cumple">
+  <figure class="afiche"><img src="assets/img/despedida.webp" width="1000" height="1333" loading="lazy" alt="Grupo de amigas con lentes de corazón y carteles que dicen bebedora designada y cuidado, tóxica suelta"></figure>
+  <div class="cumple-texto">
+    <h2 class="grita">Celebra acá y que limpie otro</h2>
+    <p>Parten en la terraza y después se lanzan con todo el grupo a la disco. Dinos cuántos son y te mostramos las mesas libres.</p>
+    <form class="formulario" id="celebrar" action="reservas.html">
+      <label>¿Qué celebran?
+        <select name="motivo"><option>Un cumpleaños</option><option>Una despedida</option><option>Una junta de la pega</option><option>Un aniversario</option><option>Nada, porque sí</option></select></label>
+      <label>¿Cuántos son?<input type="number" name="gente" min="1" max="30" value="10" required inputmode="numeric"></label>
+      <label class="ancho">¿Qué noche?<input type="date" name="fecha" required></label>
+      <button class="boton boton-tinta" type="submit">Ver mesas libres</button>
+    </form>
+  </div>
+</section>
+
+<section class="escribir trama rasgado" id="escribir">
+  <div>
+    <h2 class="grita">¿Se te quedó algo?</h2>
+    <p>Cuéntanos qué fue y qué noche. También sirve para cerrar el local completo, para tocar acá o para reclamar. La dignidad no la guardamos.</p>
+  </div>
+  <form class="formulario" id="contacto">
+    <label>Tu nombre<input name="nombre" type="text" required maxlength="60" autocomplete="name" pattern=".*\S.*"></label>
+    <label>Correo o celular<input name="contacto" type="text" required maxlength="90"></label>
+    <label class="ancho">¿Por qué escribes?<select name="motivo"><option>Se me quedó algo allá</option><option>Quiero el local para un evento</option><option>Quiero tocar o animar</option><option>Tengo un reclamo</option><option>Otra cosa</option></select></label>
+    <label class="ancho">Mensaje<textarea name="mensaje" required maxlength="600"></textarea></label>
+    <button class="boton" type="submit">Mandar mensaje</button>
+    <p class="ojo" id="contacto-listo" role="status" hidden></p>
+  </form>
+</section>
+
+<section class="llegar rasgado" id="llegar">
+  <div>
+    <h2 class="grita">Pío Nono 148</h2>
+    <p>Barrio Bellavista, Recoleta. Desde el metro Baquedano, cruza el puente y sigue derecho por Pío Nono.</p>
+    <table class="semana">
+      <caption>Horario</caption>
+      <tbody id="semana"></tbody>
+    </table>
+    <p>En Navidad y Año Nuevo el horario cambia: confírmalo en Instagram antes de salir.</p>
+    <a class="boton boton-tinta" href="https://www.google.com/maps/dir/?api=1&amp;destination=Terraza+Harvard+P%C3%ADo+Nono+148+Recoleta" target="_blank" rel="noopener">Abrir la ruta en Google Maps</a>
+  </div>
+  <iframe title="Mapa de Harvard Bellavista en Pío Nono 148" src="https://www.google.com/maps?q=Terraza+Harvard,+P%C3%ADo+Nono+148,+Recoleta&amp;hl=es&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+</main>
+
+<footer class="pie">
+  <img src="assets/img/logo.webp" width="668" height="136" loading="lazy" alt="">
+  <nav aria-label="Redes y contacto">
+    <a href="https://www.instagram.com/harvardbellavista/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@harvardbellavista" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://wa.me/56932418702" target="_blank" rel="noopener">WhatsApp +56 9 3241 8702</a>
+    <a href="https://www.passline.com/linkpass/harvardbellavista" target="_blank" rel="noopener">Entradas</a>
+    <a href="mi-reserva.html">Buscar mi reserva</a>
+  </nav>
+  <p>Solo mayores de 18, carnet en mano. Disfruta con responsabilidad y vuelve en micro, metro o con alguien que no tomó.</p>
+</footer>
+</body>
+</html>
