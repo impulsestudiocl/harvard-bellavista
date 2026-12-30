@@ -177,7 +177,7 @@
 .trago-foto.real::before { display: none; }
 .trago-foto.real img { inset: 0; width: 100%; height: 100%; object-fit: cover; scale: 1.09; }
 .trago:hover .trago-foto:not(.real) img { rotate: -4deg; scale: 1.04; }
-.trago-foto:has(.cuando) img { height: 72%; }
+.trago-foto:not(.real):has(.cuando) img { height: 72%; }
 .cuando { position: absolute; left: 0; bottom: 0; right: 0; background: var(--amarillo); color: var(--tinta); font-weight: 700; font-size: 1rem; line-height: 1.2; padding: .45rem .7rem; }
 .trago h3 { font: 800 1.6em/1 var(--afiche); font-stretch: 66%; color: var(--amarillo); margin: .8rem 0 .25rem; }
 .trago > p { font-size: 1rem; line-height: 1.3; }
@@ -207,7 +207,7 @@
   .trago-compra b { font-size: 1.9rem; }
   .trago-compra .boton, .trago-compra .cantidad { width: 100%; text-align: center; }
   .trago-compra .cantidad { grid-template-columns: 2.75rem 1fr 2.75rem; }
-  .dicho-carta { font-size: 9.4vw; }
+  .dicho-carta { font-size: 8.2vw; }
 }
 
 /* ---------- pagar ---------- */

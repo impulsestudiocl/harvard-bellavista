@@ -53,7 +53,7 @@ export function tarjeta(p, n, mesa) {
   const noVa = p.estado === 'Agotado' ? 'Agotado por hoy' : noVale(p, mesa?.fecha, mesa?.llegada);
   const horas = p.vale ? `<p class="cuando">Lunes a jueves, de ${hhmm(p.vale.desde)} a ${hhmm(p.vale.hasta)}</p>` : '';
   return `<li class="trago${noVa ? ' no-va' : ''}">
-    <div class="trago-foto${p.tipo === 'Micheladas' ? ' real' : ''}" data-dia="${color(p)}"><img src="${esc(p.foto)}" loading="lazy" alt="">${horas}</div>
+    <div class="trago-foto${p.tipo === 'Micheladas' || p.id === 'cinco-tragos' ? ' real' : ''}" data-dia="${color(p)}"><img src="${esc(p.foto)}" loading="lazy" alt="">${horas}</div>
     <h3>${esc(p.nombre)}</h3>
     <p>${esc(p.detalle)}</p>
     <div class="trago-compra"><b>${pesos(p.precio)}</b>
